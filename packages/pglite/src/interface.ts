@@ -89,6 +89,11 @@ export interface PGliteOptions<TExtensions extends Extensions = Extensions> {
   initialMemory?: number
   wasmModule?: WebAssembly.Module
   fsBundle?: Blob | File
+  /**
+   * Additional postgres GUCs passed as `-c key=value` startup arguments.
+   * This is required for postmaster-level settings such as `wal_level`.
+   */
+  postgresConfig?: Record<string, string | number | boolean>
   parsers?: ParserOptions
   serializers?: SerializerOptions
 }

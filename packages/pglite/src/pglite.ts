@@ -223,6 +223,10 @@ export class PGlite
       // "-F", // Disable fsync (TODO: Only for in-memory mode?)
       ...(this.debug ? ['-d', this.debug.toString()] : []),
     ]
+    const postgresConfig = options.postgresConfig ?? {}
+    for (const [k, v] of Object.entries(postgresConfig)) {
+      args.push('-c', `${k}=${String(v)}`)
+    }
 
     if (!options.wasmModule) {
       // Start the wasm download in the background so it's ready when we need it
